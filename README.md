@@ -34,5 +34,6 @@ print(answer.candidates[0].coefficients)
 | `python3 -m bravaisfix.demo ties` | 两个等距候选与次优差为零相符 |
 | `python3 -m bravaisfix.demo limits` | 零预算时保留不完整状态和剩余配额 |
 | `python3 -m bravaisfix.demo shared` | 从不同原点求出的同一物理候选一致 |
+| `python3 -m bravaisfix.demo frontier` | 有限次逐步推进后与既有闭球枚举的候选及排序一致 |
 
 See [PROJECT_SPEC.md](PROJECT_SPEC.md) for input contracts and limits.

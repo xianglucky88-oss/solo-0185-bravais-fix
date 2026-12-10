@@ -18,6 +18,10 @@ Weighted exact Gram–Schmidt and integer basis updates drive the reduction. The
 
 Node exhaustion produces a partial result with a lower bound for an unvisited branch. The structural verifier checks reported values and basis equivalence. Dense rational arithmetic and worst-case enumeration limit intended use to small dimensions. Basis rank is capped at 24.
 
+## 分段推进模约束最优优先搜索
+
+Use `BallSearch(problem, radius2, constraints=..., limit=...)` to keep an in-memory search frontier and `advance(nodes)` to spend additional nodes. Single-layer congruences intersect as integer progressions, including non-coprime moduli. Coupled constraints propagate necessary divisibility into the frontier and are checked in caller coordinates at the leaf. Each partial snapshot reports the smallest live distance bound. Top-k completion processes all potentially tied branches. Frontier memory depends on the number of live parent streams.
+
 ## Module map
 
 | Module | Responsibility |
@@ -59,3 +63,5 @@ Node exhaustion produces a partial result with a lower bound for an unvisited br
 | `bravaisfix/unimodular.py` | Unimodular basis maps using a fraction-free determinant. |
 | `bravaisfix/vector.py` | Exact vector operations on coordinates with strict dimensions. |
 | `bravaisfix/verify.py` | Check structural validity and independently rescore every reported candidate. |
+| `bravaisfix/best_first.py` | Pause and resume exact best-first lattice search at node boundaries. |
+| `bravaisfix/residue_filter.py` | Project caller-coordinate congruences into each search level. |

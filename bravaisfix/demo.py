@@ -1,7 +1,7 @@
 """Run an offline, deterministic lattice workflow."""
 from fractions import Fraction as Q
 import sys
-from . import Basis, Constraints, Metric, Problem, bounded, nearest, shortest
+from . import Basis, Constraints, Metric, Problem, bounded, nearest, shortest, BallSearch
 from .affine import solve_offset
 from .ambiguity import ties
 from .brute import box_reference
@@ -51,6 +51,14 @@ def run(name):
         shifted, cert = solve_offset(problem, (6, -1))
         assert cert.complete and result.candidates == shifted
         print(decompose_distance(problem, shifted[0].ambient))
+    elif name == 'frontier':
+        options = Constraints(modular=(Congruence((1, 0), 6, 5),))
+        search = BallSearch(problem, 30, constraints=options, limit=3)
+        result = search.advance(2)
+        while not result.certificate.complete:
+            result = search.advance(2)
+        assert result.candidates == bounded(problem, 30, constraints=options, limit=3).candidates
+        print(result.certificate)
     else:
         raise ValueError(name)
 

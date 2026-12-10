@@ -31,6 +31,10 @@
     {
       "workflow_id": "shared",
       "command": "python3 -m bravaisfix.demo shared"
+    },
+    {
+      "workflow_id": "frontier",
+      "command": "python3 -m bravaisfix.demo frontier"
     }
   ]
 }

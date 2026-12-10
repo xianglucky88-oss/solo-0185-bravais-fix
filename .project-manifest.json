@@ -35,6 +35,15 @@
       ]
     },
     {
+      "id": "best_first",
+      "path": "bravaisfix/best_first.py",
+      "responsibility": "Pause and resume exact best-first lattice search at node boundaries.",
+      "entries": [
+        "choices",
+        "BallSearch"
+      ]
+    },
+    {
       "id": "bounded",
       "path": "bravaisfix/bounded.py",
       "responsibility": "User-facing closed-ball and bounded top-k enumeration.",
@@ -244,6 +253,16 @@
       ]
     },
     {
+      "id": "residue_filter",
+      "path": "bravaisfix/residue_filter.py",
+      "responsibility": "Project caller-coordinate congruences into each search level.",
+      "entries": [
+        "intersect",
+        "ResidueRule",
+        "progression"
+      ]
+    },
+    {
       "id": "rivals",
       "path": "bravaisfix/rivals.py",
       "responsibility": "Bound a runner-up gap only when two distinct candidates are certified.",
@@ -425,6 +444,26 @@
         "projection",
         "coordinates"
       ]
+    },
+    {
+      "id": "frontier",
+      "name": "分段推进模约束最优优先搜索",
+      "entry": "BallSearch.advance",
+      "success": "有限次逐步推进后与既有闭球枚举的候选及排序一致",
+      "failure": "预算停点必须保留有效的前沿距离下界，不能提前宣布并列搜索完整",
+      "steps": [
+        "把原基同余条件映射到降基后各层的整数等差数列",
+        "从惰性前沿分段弹出最小距离下界并按原系数字典序裁决"
+      ],
+      "verification": "python3 -m bravaisfix.demo frontier",
+      "module_ids": [
+        "best_first",
+        "residue_filter",
+        "center",
+        "ranking",
+        "certificate",
+        "prepare"
+      ]
     }
   ],
   "complexity": {
@@ -432,7 +471,8 @@
       "Coordinates and metric",
       "Reduction and bounds",
       "Search results",
-      "Certificates and size"
+      "Certificates and size",
+      "分段推进模约束最优优先搜索"
     ]
   }
 }
