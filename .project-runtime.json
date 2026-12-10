@@ -1,0 +1,36 @@
+{
+  "project_shape": "library",
+  "language": "Python",
+  "runtime": "Python 3.11.2",
+  "source_extensions": [
+    ".py"
+  ],
+  "testing": "deferred",
+  "build_command": "python3 -m compileall -q bravaisfix",
+  "workflow_checks": [
+    {
+      "workflow_id": "closest",
+      "command": "python3 -m bravaisfix.demo closest"
+    },
+    {
+      "workflow_id": "restricted",
+      "command": "python3 -m bravaisfix.demo restricted"
+    },
+    {
+      "workflow_id": "shortest",
+      "command": "python3 -m bravaisfix.demo shortest"
+    },
+    {
+      "workflow_id": "ties",
+      "command": "python3 -m bravaisfix.demo ties"
+    },
+    {
+      "workflow_id": "limits",
+      "command": "python3 -m bravaisfix.demo limits"
+    },
+    {
+      "workflow_id": "shared",
+      "command": "python3 -m bravaisfix.demo shared"
+    }
+  ]
+}

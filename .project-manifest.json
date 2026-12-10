@@ -1,0 +1,438 @@
+{
+  "name": "solo-0185-bravais-fix",
+  "project_shape": "library",
+  "modules": [
+    {
+      "id": "affine",
+      "path": "bravaisfix/affine.py",
+      "responsibility": "Shift observations by a known lattice point and restore the coordinates.",
+      "entries": [
+        "solve_offset"
+      ]
+    },
+    {
+      "id": "ambiguity",
+      "path": "bravaisfix/ambiguity.py",
+      "responsibility": "Find all minimizers with one budget and preserve the known optimum on cutoff.",
+      "entries": [
+        "ties"
+      ]
+    },
+    {
+      "id": "babai",
+      "path": "bravaisfix/babai.py",
+      "responsibility": "Obtain a finite initial radius by backward nearest-plane rounding.",
+      "entries": [
+        "nearest_plane"
+      ]
+    },
+    {
+      "id": "basis",
+      "path": "bravaisfix/basis.py",
+      "responsibility": "Immutable integer columns, with dimensions bounded for exact search.",
+      "entries": [
+        "Basis"
+      ]
+    },
+    {
+      "id": "bounded",
+      "path": "bravaisfix/bounded.py",
+      "responsibility": "User-facing closed-ball and bounded top-k enumeration.",
+      "entries": [
+        "bounded"
+      ]
+    },
+    {
+      "id": "brute",
+      "path": "bravaisfix/brute.py",
+      "responsibility": "Independent finite Cartesian reference for small original-coordinate boxes.",
+      "entries": [
+        "box_reference"
+      ]
+    },
+    {
+      "id": "budget",
+      "path": "bravaisfix/budget.py",
+      "responsibility": "Count branches even when a partial suffix cannot reach a leaf.",
+      "entries": [
+        "Budget"
+      ]
+    },
+    {
+      "id": "center",
+      "path": "bravaisfix/center.py",
+      "responsibility": "Conditional coordinate centers given a fixed higher-coordinate suffix.",
+      "entries": [
+        "center"
+      ]
+    },
+    {
+      "id": "certificate",
+      "path": "bravaisfix/certificate.py",
+      "responsibility": "Record what a bounded run can certify, including early termination.",
+      "entries": [
+        "Certificate",
+        "SearchResult"
+      ]
+    },
+    {
+      "id": "compare",
+      "path": "bravaisfix/compare.py",
+      "responsibility": "Reconcile a reduced search with its unmodified-basis counterpart.",
+      "entries": [
+        "compare"
+      ]
+    },
+    {
+      "id": "congruence",
+      "path": "bravaisfix/congruence.py",
+      "responsibility": "A modular linear constraint in the original lattice coordinates.",
+      "entries": [
+        "Congruence"
+      ]
+    },
+    {
+      "id": "constraints",
+      "path": "bravaisfix/constraints.py",
+      "responsibility": "Closed intervals and modular filters evaluated in the caller's basis.",
+      "entries": [
+        "Constraints"
+      ]
+    },
+    {
+      "id": "coordinates",
+      "path": "bravaisfix/coordinates.py",
+      "responsibility": "Evaluate lattice points and preserve original-coordinate identities.",
+      "entries": [
+        "combine",
+        "identity"
+      ]
+    },
+    {
+      "id": "frontier",
+      "path": "bravaisfix/frontier.py",
+      "responsibility": "Stable nearest-first iterator over a possibly large closed integer interval.",
+      "entries": [
+        "closest_first"
+      ]
+    },
+    {
+      "id": "fusion",
+      "path": "bravaisfix/fusion.py",
+      "responsibility": "Reduce observations with a shared latent lattice coordinate to a weighted target.",
+      "entries": [
+        "fit_shared"
+      ]
+    },
+    {
+      "id": "geometry_report",
+      "path": "bravaisfix/geometry_report.py",
+      "responsibility": "Compare ambient distance against the projected search distance components.",
+      "entries": [
+        "decompose_distance"
+      ]
+    },
+    {
+      "id": "metric",
+      "path": "bravaisfix/metric.py",
+      "responsibility": "Positive diagonal ambient metric shared by search and verification.",
+      "entries": [
+        "Metric"
+      ]
+    },
+    {
+      "id": "nearest",
+      "path": "bravaisfix/nearest.py",
+      "responsibility": "Closest lattice point from a finite nearest-plane witness.",
+      "entries": [
+        "nearest"
+      ]
+    },
+    {
+      "id": "numbers",
+      "path": "bravaisfix/numbers.py",
+      "responsibility": "Exact scalar conversions for distance and interval arithmetic.",
+      "entries": [
+        "rational",
+        "nearest_integer",
+        "integer_interval"
+      ]
+    },
+    {
+      "id": "objective",
+      "path": "bravaisfix/objective.py",
+      "responsibility": "Score a physical point in the original ambient coordinates.",
+      "entries": [
+        "distance"
+      ]
+    },
+    {
+      "id": "orthogonal",
+      "path": "bravaisfix/orthogonal.py",
+      "responsibility": "Weighted Gram–Schmidt with exact basis dependency detection.",
+      "entries": [
+        "Orthogonal",
+        "decompose"
+      ]
+    },
+    {
+      "id": "portfolio",
+      "path": "bravaisfix/portfolio.py",
+      "responsibility": "Independent targets on one lattice with a single global branch allowance.",
+      "entries": [
+        "portfolio"
+      ]
+    },
+    {
+      "id": "precision",
+      "path": "bravaisfix/precision.py",
+      "responsibility": "Express lattice squared distances on a shared, lossless integer scale.",
+      "entries": [
+        "scaled_distances"
+      ]
+    },
+    {
+      "id": "prepare",
+      "path": "bravaisfix/prepare.py",
+      "responsibility": "Construct exact enumeration state with or without basis reduction.",
+      "entries": [
+        "SearchSpace",
+        "prepare"
+      ]
+    },
+    {
+      "id": "problem",
+      "path": "bravaisfix/problem.py",
+      "responsibility": "Normalize a target and a metric against one integer lattice.",
+      "entries": [
+        "Problem"
+      ]
+    },
+    {
+      "id": "projection",
+      "path": "bravaisfix/projection.py",
+      "responsibility": "Separate in-span coordinates and irreducible ambient error.",
+      "entries": [
+        "Projection",
+        "project"
+      ]
+    },
+    {
+      "id": "quality",
+      "path": "bravaisfix/quality.py",
+      "responsibility": "Basis geometry for evaluating the cost of enumeration preconditioning.",
+      "entries": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "ranking",
+      "path": "bravaisfix/ranking.py",
+      "responsibility": "Insert candidates in certified distance and original-coordinate order.",
+      "entries": [
+        "Point",
+        "retain"
+      ]
+    },
+    {
+      "id": "reduce",
+      "path": "bravaisfix/reduce.py",
+      "responsibility": "Exact LLL reduction with a valid partial result at the work limit.",
+      "entries": [
+        "Reduction",
+        "reduce_basis"
+      ]
+    },
+    {
+      "id": "rivals",
+      "path": "bravaisfix/rivals.py",
+      "responsibility": "Bound a runner-up gap only when two distinct candidates are certified.",
+      "entries": [
+        "runner_up"
+      ]
+    },
+    {
+      "id": "search",
+      "path": "bravaisfix/search.py",
+      "responsibility": "Branch and bound in the orthogonal frame; emit original-coordinate candidates.",
+      "entries": [
+        "enumerate_ball"
+      ]
+    },
+    {
+      "id": "shortest",
+      "path": "bravaisfix/shortest.py",
+      "responsibility": "Shortest nonzero vector using the best basis column as a finite upper bound.",
+      "entries": [
+        "shortest"
+      ]
+    },
+    {
+      "id": "squarefree",
+      "path": "bravaisfix/squarefree.py",
+      "responsibility": "Determine the primitive integer direction of a nonzero lattice vector.",
+      "entries": [
+        "primitive"
+      ]
+    },
+    {
+      "id": "symmetry",
+      "path": "bravaisfix/symmetry.py",
+      "responsibility": "Identify physical opposite pairs among closed-ball solutions.",
+      "entries": [
+        "opposite_pairs"
+      ]
+    },
+    {
+      "id": "unimodular",
+      "path": "bravaisfix/unimodular.py",
+      "responsibility": "Unimodular basis maps using a fraction-free determinant.",
+      "entries": [
+        "determinant",
+        "equivalent"
+      ]
+    },
+    {
+      "id": "vector",
+      "path": "bravaisfix/vector.py",
+      "responsibility": "Exact vector operations on coordinates with strict dimensions.",
+      "entries": [
+        "dot",
+        "subtract"
+      ]
+    },
+    {
+      "id": "verify",
+      "path": "bravaisfix/verify.py",
+      "responsibility": "Check structural validity and independently rescore every reported candidate.",
+      "entries": [
+        "verify"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "closest",
+      "name": "对偏斜整数基做约化",
+      "entry": "nearest",
+      "success": "原坐标最优点等于独立坐标盒枚举",
+      "failure": "观测的格外残差必须计入最终距离",
+      "verification": "python3 -m bravaisfix.demo closest",
+      "steps": [
+        "对偏斜整数基做约化",
+        "以最近平面点设半径并按投影搜索"
+      ],
+      "module_ids": [
+        "nearest",
+        "prepare",
+        "reduce",
+        "orthogonal",
+        "search",
+        "brute",
+        "verify"
+      ]
+    },
+    {
+      "id": "restricted",
+      "name": "在闭球中遍历约化坐标",
+      "entry": "bounded",
+      "success": "闭球候选等于逐点筛选且包含边界",
+      "failure": "约束坐标解释错误会放过错误余数的点",
+      "verification": "python3 -m bravaisfix.demo restricted",
+      "steps": [
+        "在闭球中遍历约化坐标",
+        "回到原坐标核验区间和同余"
+      ],
+      "module_ids": [
+        "bounded",
+        "congruence",
+        "constraints",
+        "search",
+        "ranking",
+        "frontier",
+        "certificate"
+      ]
+    },
+    {
+      "id": "shortest",
+      "name": "用最短基列确定初始界",
+      "entry": "shortest",
+      "success": "找到原始最短非零向量及其反号",
+      "failure": "零向量会污染最短结果",
+      "verification": "python3 -m bravaisfix.demo shortest",
+      "steps": [
+        "用最短基列确定初始界",
+        "排除零向量并检查相反向量"
+      ],
+      "module_ids": [
+        "shortest",
+        "symmetry",
+        "squarefree",
+        "geometry_report"
+      ]
+    },
+    {
+      "id": "ties",
+      "name": "先认证最近距离",
+      "entry": "ties",
+      "success": "两个等距候选与次优差为零相符",
+      "failure": "预算在两次搜索间共享",
+      "verification": "python3 -m bravaisfix.demo ties",
+      "steps": [
+        "先认证最近距离",
+        "随后重扫同半径并汇总并列"
+      ],
+      "module_ids": [
+        "ambiguity",
+        "rivals",
+        "ranking",
+        "precision"
+      ]
+    },
+    {
+      "id": "limits",
+      "name": "给批量目标分配剩余搜索节点",
+      "entry": "portfolio",
+      "success": "零预算时保留不完整状态和剩余配额",
+      "failure": "耗尽时不能宣称已完成闭球枚举",
+      "verification": "python3 -m bravaisfix.demo limits",
+      "steps": [
+        "给批量目标分配剩余搜索节点",
+        "核对截断证据"
+      ],
+      "module_ids": [
+        "portfolio",
+        "budget",
+        "certificate",
+        "verify"
+      ]
+    },
+    {
+      "id": "shared",
+      "name": "按权重合并多个观测",
+      "entry": "fit_shared",
+      "success": "从不同原点求出的同一物理候选一致",
+      "failure": "平移后需恢复原系数与距离单位",
+      "verification": "python3 -m bravaisfix.demo shared",
+      "steps": [
+        "按权重合并多个观测",
+        "用坐标偏移解和格外距离分解对照"
+      ],
+      "module_ids": [
+        "fusion",
+        "affine",
+        "objective",
+        "projection",
+        "coordinates"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "Coordinates and metric",
+      "Reduction and bounds",
+      "Search results",
+      "Certificates and size"
+    ]
+  }
+}
