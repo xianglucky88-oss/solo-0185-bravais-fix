@@ -22,6 +22,15 @@ Node exhaustion produces a partial result with a lower bound for an unvisited br
 
 Use `BallSearch(problem, radius2, constraints=..., limit=...)` to keep an in-memory search frontier and `advance(nodes)` to spend additional nodes. Single-layer congruences intersect as integer progressions, including non-coprime moduli. Coupled constraints propagate necessary divisibility into the frontier and are checked in caller coordinates at the leaf. Each partial snapshot reports the smallest live distance bound. Top-k completion processes all potentially tied branches. Frontier memory depends on the number of live parent streams.
 
+## 共享二维格点量化器（`bravaisfix.quant`）
+
+多台推理设备共用同一二维格点量化器，全部判定基于物理格点与精确有理数，因此换等价格基或重划校准分片都不改变结果。
+
+- **覆盖认证**：`build_cells` 用平分线半平面裁剪部署矩形，独立枚举每个区域顶点的最近点并在内部网格上复核；闭单元面积恰好等于部署域面积。二维 Voronoi 棱面只可能来自最近邻，相关向量提取为常量规模，候选发现关于格点数近线性。
+- **三类校准记录**：点质量、非退化闭线段（按长度）、有界凸多边形（按面积）上均匀读数。线段以单元多边形做精确有理裁剪，平分线重合区间作为显式并列分片；多边形用散度定理精确计算面积与一、二阶矩，给出归一化码字占用率、两类命中质量（TP/FP/TN/FN）和期望平方重建误差。
+- **裁决顺序**：`choose_order` 只对并列位置做排列，在满足每个码字占用上限与负例误判质量上限的顺序中最大化正例正确判正质量，再按部署方名单取字典序最早；无合规顺序时抛 `NoFeasibleOrder` 明确拒绝部署。
+- **在线量化与验收**：`Quantizer` 仅量化到原度量下的最近物理格点，并列按固定顺序裁定；`FixedModel` 给出每码字有理分数，分数达门槛判正。`accept_device` 区分样本未齐、校准版本错误与首个不符样本，并列码字即使同分同类也核对实际物理码字；验收不改变已得出的校准结果。
+
 ## Module map
 
 | Module | Responsibility |

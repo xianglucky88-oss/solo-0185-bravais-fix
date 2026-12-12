@@ -35,5 +35,18 @@ print(answer.candidates[0].coefficients)
 | `python3 -m bravaisfix.demo limits` | 零预算时保留不完整状态和剩余配额 |
 | `python3 -m bravaisfix.demo shared` | 从不同原点求出的同一物理候选一致 |
 | `python3 -m bravaisfix.demo frontier` | 有限次逐步推进后与既有闭球枚举的候选及排序一致 |
+| `python3 -m bravaisfix.quant.demo` | 二维量化器：覆盖认证、精确校准、裁决顺序与设备验收 |
+
+### Shared 2-D lattice quantizer
+
+`bravaisfix.quant` calibrates a lattice quantizer shared by independent
+inference devices.  It certifies every nearest codeword over the deployment
+region with exact rational Voronoi cells, integrates point/segment/polygon
+calibration records (occupancy, two-class hit quality, expected squared
+reconstruction error), chooses a cross-device tie-break order under occupancy
+and false-positive caps (or explicitly rejects deployment), and accepts a
+device only when the full batch, calibration version and every physical
+codeword, rational score and class match.  Equivalent bases and calibration
+re-sharding cannot change any result.
 
 See [PROJECT_SPEC.md](PROJECT_SPEC.md) for input contracts and limits.
