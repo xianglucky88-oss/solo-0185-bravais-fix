@@ -37,3 +37,12 @@ print(answer.candidates[0].coefficients)
 | `python3 -m bravaisfix.demo frontier` | 有限次逐步推进后与既有闭球枚举的候选及排序一致 |
 
 See [PROJECT_SPEC.md](PROJECT_SPEC.md) for input contracts and limits.
+
+## Online handoff policy
+
+The finite-scenario robust coding policy, cut-point handoff coordinator, hash-chained sent-code publication, and out-of-order receipt reconciliation are in [`bravaisfix/handoff/`](bravaisfix/handoff/). See [HANDOFF.md](HANDOFF.md) for the exact model, guarantees, and API.
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 -m bravaisfix.handoff.cli demo
+```
